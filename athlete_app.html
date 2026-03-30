@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AtletaPro — Sua Carreira em Foco</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0c10;
+    --surface: #111318;
+    --surface2: #1a1d24;
+    --border: #2a2d36;
+    --accent: #e8ff47;
+    --accent2: #47b8ff;
+    --accent3: #ff6b35;
+    --gold: #ffd166;
+    --silver: #c0c9d4;
+    --bronze: #cd7f32;
+    --text: #f0f2f8;
+    --muted: #6b7280;
+    --success: #4ade80;
+    --danger: #f87171;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    position: fixed;
+    left: 0; top: 0; bottom: 0;
+    width: 72px;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 0;
+    gap: 8px;
+    z-index: 100;
+  }
+
+  .logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 22px;
+    color: var(--accent);
+    letter-spacing: -1px;
+    writing-mode: horizontal-tb;
+    margin-bottom: 24px;
+    line-height: 1;
+  }
+
+  .nav-btn {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+    gap: 3px;
+    transition: all 0.2s;
+    font-size: 20px;
+    position: relative;
+  }
+
+  .nav-btn:hover { background: var(--surface2); color: var(--text); }
+  .nav-btn.active { background: var(--accent); color: #000; }
+
+  .nav-btn span.label {
+    font-size: 7px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  /* ── MAIN ── */
+  .main {
+    margin-left: 72px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── TOPBAR ── */
+  .topbar {
+    padding: 20px 32px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--surface);
+  }
+
+  .page-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 32px;
+    letter-spacing: -1px;
+    color: var(--text);
+  }
+
+  .page-title span { color: var(--accent); }
+
+  .athlete-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 6px 16px 6px 6px;
+  }
+
+  .avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 14px; color: #000;
+  }
+
+  .athlete-name { font-weight: 500; font-size: 14px; }
+
+  /* ── CONTENT ── */
+  .content {
+    flex: 1;
+    padding: 32px;
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+  }
+
+  .card-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    color: var(--muted);
+  }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+  /* ── STAT BOX ── */
+  .stat-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+
+  .stat-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
+  .stat-value {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 36px;
+    letter-spacing: -1px;
+    margin: 4px 0 0;
+    line-height: 1;
+  }
+
+  /* ── BTN ── */
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    border: none; border-radius: 8px;
+    padding: 8px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500; font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-primary { background: var(--accent); color: #000; }
+  .btn-primary:hover { background: #d4eb2e; }
+  .btn-ghost { background: var(--surface2); color: var(--text); border: 1px solid var(--border); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-danger { background: var(--danger); color: #fff; }
+
+  /* ── SECTION HEAD ── */
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  .section-head h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 28px;
+    letter-spacing: -0.5px;
+  }
+
+  /* ── FORM ── */
+  .form-group { margin-bottom: 14px; }
+  .form-group label { display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); margin-bottom: 6px; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border 0.2s;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--accent);
+  }
+  .form-group select option { background: var(--surface2); }
+
+  /* ── TABLE ── */
+  table { width: 100%; border-collapse: collapse; }
+  th { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); padding: 10px 16px; text-align: left; border-bottom: 1px solid var(--border); }
+  td { padding: 14px 16px; border-bottom: 1px solid var(--border); font-size: 14px; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--surface2); }
+
+  /* ── BADGE ── */
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .badge-green { background: rgba(74,222,128,0.15); color: var(--success); }
+  .badge-yellow { background: rgba(232,255,71,0.15); color: var(--accent); }
+  .badge-blue { background: rgba(71,184,255,0.15); color: var(--accent2); }
+  .badge-orange { background: rgba(255,107,53,0.15); color: var(--accent3); }
+  .badge-red { background: rgba(248,113,113,0.15); color: var(--danger); }
+
+  /* ── MODAL ── */
+  .modal-backdrop {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-backdrop.open { display: flex; }
+
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px;
+    width: 480px;
+    max-width: 95vw;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .modal-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: 24px;
+    margin-bottom: 24px;
+  }
+
+  .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
+
+  /* ── CALENDAR ── */
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+  }
+  .cal-day-name {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    padding: 8px 0;
+  }
+  .cal-day {
+    aspect-ratio: 1;
+    border-radius: 10px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-size: 13px;
+    font-weight: 500;
+    gap: 2px;
+  }
+  .cal-day:hover { border-color: var(--accent); }
+  .cal-day.today { border-color: var(--accent); background: rgba(232,255,71,0.08); }
+  .cal-day.has-event::after {
+    content: '';
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .cal-day.has-comp::after { background: var(--accent3); }
+  .cal-day.empty { background: transparent; border-color: transparent; }
+
+  .cal-nav {
+    display: flex; align-items: center; gap: 16px; margin-bottom: 16px;
+  }
+  .cal-nav h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 22px;
+    flex: 1; text-align: center;
+  }
+  .cal-nav button {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    color: var(--text);
+    cursor: pointer;
+    font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .cal-nav button:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── TREINO ── */
+  .treino-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 10px;
+    transition: border 0.2s;
+    cursor: pointer;
+  }
+  .treino-card:hover { border-color: var(--accent2); }
+
+  .treino-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .treino-info { flex: 1; }
+  .treino-nome { font-weight: 600; font-size: 15px; }
+  .treino-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  /* ── DIETA ── */
+  .meal-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .meal-row:last-child { border-bottom: none; }
+  .meal-name { font-weight: 500; }
+  .meal-kcal { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 18px; color: var(--accent); }
+
+  .macro-bar {
+    height: 6px;
+    border-radius: 3px;
+    background: var(--border);
+    overflow: hidden;
+    margin-top: 6px;
+  }
+  .macro-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.6s ease;
+  }
+
+  .macro-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* ── FINANCEIRO ── */
+  .finance-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .finance-row:last-child { border-bottom: none; }
+  .finance-cat { display: flex; align-items: center; gap: 10px; }
+  .finance-icon { font-size: 18px; }
+  .finance-amount { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 18px; }
+  .finance-positive { color: var(--success); }
+  .finance-negative { color: var(--danger); }
+
+  /* ── CONQUISTAS ── */
+  .trophy-wall {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+  }
+
+  .trophy-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .trophy-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 0%, rgba(255,209,102,0.08), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .trophy-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+  .trophy-card:hover::before { opacity: 1; }
+
+  .trophy-card.gold { border-color: rgba(255,209,102,0.4); }
+  .trophy-card.silver { border-color: rgba(192,201,212,0.4); }
+  .trophy-card.bronze { border-color: rgba(205,127,50,0.4); }
+
+  .medal-emoji { font-size: 48px; display: block; margin-bottom: 12px; }
+  .trophy-event { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+  .trophy-pos { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 28px; }
+  .trophy-pos.gold-text { color: var(--gold); }
+  .trophy-pos.silver-text { color: var(--silver); }
+  .trophy-pos.bronze-text { color: var(--bronze); }
+  .trophy-date { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .trophy-local { font-size: 11px; color: var(--muted); }
+
+  .add-trophy {
+    border: 2px dashed var(--border);
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 13px;
+    min-height: 180px;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .add-trophy:hover { border-color: var(--accent); color: var(--accent); }
+  .add-trophy-icon { font-size: 28px; }
+
+  /* ── PROGRESS RING ── */
+  .ring-container { position: relative; display: inline-flex; align-items: center; justify-content: center; }
+  .ring-label { position: absolute; text-align: center; }
+  .ring-val { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 22px; }
+  .ring-unit { font-size: 10px; color: var(--muted); }
+
+  /* ── TIMELINE ── */
+  .timeline { position: relative; padding-left: 24px; }
+  .timeline::before { content: ''; position: absolute; left: 7px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+  .timeline-item { position: relative; margin-bottom: 20px; }
+  .timeline-dot { position: absolute; left: -21px; top: 4px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); }
+  .timeline-content { }
+  .timeline-title { font-weight: 600; font-size: 14px; }
+  .timeline-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  /* Delete button */
+  .del-btn {
+    width: 28px; height: 28px;
+    border-radius: 6px; border: none;
+    background: transparent; color: var(--muted);
+    cursor: pointer; font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+  .del-btn:hover { background: rgba(248,113,113,0.15); color: var(--danger); }
+
+  /* Section divider */
+  .divider { height: 1px; background: var(--border); margin: 20px 0; }
+
+  /* Responsive adjustments */
+  @media (max-width: 900px) {
+    .grid3 { grid-template-columns: 1fr 1fr; }
+    .grid4 { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    .grid2, .grid3, .grid4 { grid-template-columns: 1fr; }
+    .content { padding: 16px; }
+    .topbar { padding: 14px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="logo">AP</div>
+  <button class="nav-btn active" onclick="showTab('home')" title="Visão Geral">
+    🏠<span class="label">Início</span>
+  </button>
+  <button class="nav-btn" onclick="showTab('calendario')" title="Calendário">
+    📅<span class="label">Agenda</span>
+  </button>
+  <button class="nav-btn" onclick="showTab('treino')" title="Treinos">
+    💪<span class="label">Treino</span>
+  </button>
+  <button class="nav-btn" onclick="showTab('dieta')" title="Dieta">
+    🥗<span class="label">Dieta</span>
+  </button>
+  <button class="nav-btn" onclick="showTab('financeiro')" title="Financeiro">
+    💰<span class="label">Finanças</span>
+  </button>
+  <button class="nav-btn" onclick="showTab('conquistas')" title="Conquistas">
+    🏆<span class="label">Troféus</span>
+  </button>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+  <header class="topbar">
+    <div class="page-title" id="pageTitle">Visão <span>Geral</span></div>
+    <div class="athlete-pill">
+      <div class="avatar">AL</div>
+      <span class="athlete-name">Atleta Pro</span>
+    </div>
+  </header>
+
+  <div class="content">
+
+    <!-- ══════════ HOME ══════════ -->
+    <div class="tab-panel active" id="tab-home">
+      <div class="section-head">
+        <h2>Olá, Atleta 👋</h2>
+      </div>
+
+      <div class="grid4" style="margin-bottom:20px">
+        <div class="stat-box">
+          <div class="stat-label">Competições 2025</div>
+          <div class="stat-value" id="hs-comps">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Sessões de Treino</div>
+          <div class="stat-value" id="hs-treinos">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Saldo Financeiro</div>
+          <div class="stat-value" id="hs-saldo" style="font-size:26px">R$0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Medalhas / Prêmios</div>
+          <div class="stat-value" id="hs-medalhas">0</div>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <div class="card-title">Próximas Competições</div>
+          <div id="home-proximas-comp"><p style="color:var(--muted);font-size:13px">Nenhuma competição agendada.</p></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Últimas Conquistas</div>
+          <div id="home-ultimas-conquistas"><p style="color:var(--muted);font-size:13px">Nenhuma conquista registrada.</p></div>
+        </div>
+      </div>
+
+      <div style="margin-top:20px" class="grid2">
+        <div class="card">
+          <div class="card-title">Próximos Treinos</div>
+          <div id="home-treinos"><p style="color:var(--muted);font-size:13px">Nenhum treino agendado.</p></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Resumo Financeiro</div>
+          <div id="home-financeiro"><p style="color:var(--muted);font-size:13px">Nenhum lançamento.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ CALENDÁRIO ══════════ -->
+    <div class="tab-panel" id="tab-calendario">
+      <div class="section-head">
+        <h2>Calendário de Competições</h2>
+        <button class="btn btn-primary" onclick="openModal('modalComp')">＋ Nova Competição</button>
+      </div>
+
+      <div class="grid2">
+        <!-- Calendar -->
+        <div class="card">
+          <div class="cal-nav">
+            <button onclick="calPrev()">‹</button>
+            <h3 id="calMonth"></h3>
+            <button onclick="calNext()">›</button>
+          </div>
+          <div class="cal-grid" id="calGrid">
+            <div class="cal-day-name">Dom</div>
+            <div class="cal-day-name">Seg</div>
+            <div class="cal-day-name">Ter</div>
+            <div class="cal-day-name">Qua</div>
+            <div class="cal-day-name">Qui</div>
+            <div class="cal-day-name">Sex</div>
+            <div class="cal-day-name">Sáb</div>
+          </div>
+        </div>
+
+        <!-- List -->
+        <div class="card">
+          <div class="card-title">Todas as Competições</div>
+          <div id="comp-list"><p style="color:var(--muted);font-size:13px">Nenhuma competição cadastrada.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ TREINO ══════════ -->
+    <div class="tab-panel" id="tab-treino">
+      <div class="section-head">
+        <h2>Sessões de Treino</h2>
+        <button class="btn btn-primary" onclick="openModal('modalTreino')">＋ Nova Sessão</button>
+      </div>
+
+      <div class="grid3" style="margin-bottom:20px">
+        <div class="stat-box">
+          <div class="stat-label">Total de Sessões</div>
+          <div class="stat-value" id="tr-total">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Horas Totais</div>
+          <div class="stat-value" id="tr-horas">0h</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Esta Semana</div>
+          <div class="stat-value" id="tr-semana">0</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Sessões Registradas</div>
+        <div id="treino-list"><p style="color:var(--muted);font-size:13px">Nenhuma sessão registrada.</p></div>
+      </div>
+    </div>
+
+    <!-- ══════════ DIETA ══════════ -->
+    <div class="tab-panel" id="tab-dieta">
+      <div class="section-head">
+        <h2>Plano de Dieta</h2>
+        <button class="btn btn-primary" onclick="openModal('modalRefeicao')">＋ Nova Refeição</button>
+      </div>
+
+      <div class="grid3" style="margin-bottom:20px">
+        <div class="stat-box">
+          <div class="stat-label">Calorias Hoje</div>
+          <div class="stat-value" id="dt-cal">0 <span style="font-size:16px;color:var(--muted)">kcal</span></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Meta Calórica</div>
+          <div class="stat-value">
+            <input id="dt-meta" type="number" style="width:80px;background:transparent;border:none;color:var(--text);font-family:'Barlow Condensed';font-size:36px;font-weight:900;outline:none;" value="2800" oninput="renderDieta()"> <span style="font-size:16px;color:var(--muted)">kcal</span>
+          </div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Refeições</div>
+          <div class="stat-value" id="dt-ref">0</div>
+        </div>
+      </div>
+
+      <!-- Macros -->
+      <div class="card" style="margin-bottom:20px">
+        <div class="card-title">Macronutrientes</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px">
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px">
+              <span>💪 Proteínas</span><span id="dt-prot">0g</span>
+            </div>
+            <div class="macro-bar"><div class="macro-fill" id="prot-bar" style="width:0%;background:var(--accent2)"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px">
+              <span>⚡ Carboidratos</span><span id="dt-carb">0g</span>
+            </div>
+            <div class="macro-bar"><div class="macro-fill" id="carb-bar" style="width:0%;background:var(--accent)"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px">
+              <span>🥑 Gorduras</span><span id="dt-gord">0g</span>
+            </div>
+            <div class="macro-bar"><div class="macro-fill" id="gord-bar" style="width:0%;background:var(--accent3)"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Refeições do Dia</div>
+        <div id="dieta-list"><p style="color:var(--muted);font-size:13px">Nenhuma refeição registrada.</p></div>
+      </div>
+    </div>
+
+    <!-- ══════════ FINANCEIRO ══════════ -->
+    <div class="tab-panel" id="tab-financeiro">
+      <div class="section-head">
+        <h2>Controle Financeiro</h2>
+        <button class="btn btn-primary" onclick="openModal('modalFinanceiro')">＋ Novo Lançamento</button>
+      </div>
+
+      <div class="grid3" style="margin-bottom:20px">
+        <div class="stat-box">
+          <div class="stat-label">Total de Ganhos</div>
+          <div class="stat-value" id="fin-ganhos" style="color:var(--success);font-size:28px">R$ 0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Total de Gastos</div>
+          <div class="stat-value" id="fin-gastos" style="color:var(--danger);font-size:28px">R$ 0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Saldo Líquido</div>
+          <div class="stat-value" id="fin-saldo" style="font-size:28px">R$ 0</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Lançamentos</div>
+        <table>
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Descrição</th>
+              <th>Categoria</th>
+              <th>Valor</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="fin-table"><tr><td colspan="5" style="color:var(--muted);font-size:13px">Nenhum lançamento.</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ══════════ CONQUISTAS ══════════ -->
+    <div class="tab-panel" id="tab-conquistas">
+      <div class="section-head">
+        <h2>Mural de Conquistas 🏆</h2>
+        <button class="btn btn-primary" onclick="openModal('modalConquista')">＋ Nova Conquista</button>
+      </div>
+
+      <div class="grid4" style="margin-bottom:20px">
+        <div class="stat-box">
+          <div class="stat-label">🥇 Ouros</div>
+          <div class="stat-value" id="cq-ouro" style="color:var(--gold)">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">🥈 Pratas</div>
+          <div class="stat-value" id="cq-prata" style="color:var(--silver)">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">🥉 Bronzes</div>
+          <div class="stat-value" id="cq-bronze" style="color:var(--bronze)">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">🏅 Total</div>
+          <div class="stat-value" id="cq-total">0</div>
+        </div>
+      </div>
+
+      <div class="trophy-wall" id="trophy-wall">
+        <div class="add-trophy" onclick="openModal('modalConquista')">
+          <div class="add-trophy-icon">🏅</div>
+          <span>Registrar conquista</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════════════════ MODALS ════════════════ -->
+
+<!-- MODAL COMPETIÇÃO -->
+<div class="modal-backdrop" id="modalComp">
+  <div class="modal">
+    <div class="modal-title">📅 Nova Competição</div>
+    <div class="form-group">
+      <label>Nome da Competição</label>
+      <input type="text" id="ci-nome" placeholder="Ex: Campeonato Estadual 2025">
+    </div>
+    <div class="grid2">
+      <div class="form-group">
+        <label>Data</label>
+        <input type="date" id="ci-data">
+      </div>
+      <div class="form-group">
+        <label>Status</label>
+        <select id="ci-status">
+          <option value="agendada">Agendada</option>
+          <option value="concluida">Concluída</option>
+          <option value="cancelada">Cancelada</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Local</label>
+      <input type="text" id="ci-local" placeholder="Ex: São Paulo, SP">
+    </div>
+    <div class="form-group">
+      <label>Modalidade / Observações</label>
+      <input type="text" id="ci-obs" placeholder="Ex: 100m Rasos, Categoria Sub-23">
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('modalComp')">Cancelar</button>
+      <button class="btn btn-primary" onclick="addComp()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL TREINO -->
+<div class="modal-backdrop" id="modalTreino">
+  <div class="modal">
+    <div class="modal-title">💪 Nova Sessão de Treino</div>
+    <div class="form-group">
+      <label>Tipo de Treino</label>
+      <select id="tr-tipo">
+        <option>🏃 Corrida</option>
+        <option>🏊 Natação</option>
+        <option>🚴 Ciclismo</option>
+        <option>🏋️ Musculação</option>
+        <option>⚽ Técnico / Tático</option>
+        <option>🤸 Funcional</option>
+        <option>🧘 Recuperação / Alongamento</option>
+        <option>🥊 Lutas</option>
+        <option>🎯 Outra Modalidade</option>
+      </select>
+    </div>
+    <div class="grid2">
+      <div class="form-group">
+        <label>Data</label>
+        <input type="date" id="tr-data">
+      </div>
+      <div class="form-group">
+        <label>Duração (min)</label>
+        <input type="number" id="tr-dur" placeholder="60">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Intensidade</label>
+      <select id="tr-int">
+        <option value="leve">🟢 Leve</option>
+        <option value="moderada">🟡 Moderada</option>
+        <option value="intensa">🔴 Intensa</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Observações</label>
+      <textarea id="tr-obs" rows="2" placeholder="Detalhes da sessão..."></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('modalTreino')">Cancelar</button>
+      <button class="btn btn-primary" onclick="addTreino()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL REFEIÇÃO -->
+<div class="modal-backdrop" id="modalRefeicao">
+  <div class="modal">
+    <div class="modal-title">🥗 Nova Refeição</div>
+    <div class="form-group">
+      <label>Refeição</label>
+      <select id="rf-tipo">
+        <option>🌅 Café da Manhã</option>
+        <option>☀️ Almoço</option>
+        <option>🌛 Jantar</option>
+        <option>🍎 Lanche da Manhã</option>
+        <option>🍌 Lanche da Tarde</option>
+        <option>🌙 Ceia</option>
+        <option>💊 Suplementação</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Descrição dos Alimentos</label>
+      <textarea id="rf-desc" rows="2" placeholder="Ex: Frango 150g, arroz 100g, salada..."></textarea>
+    </div>
+    <div class="grid3">
+      <div class="form-group">
+        <label>Calorias (kcal)</label>
+        <input type="number" id="rf-cal" placeholder="500">
+      </div>
+      <div class="form-group">
+        <label>Proteínas (g)</label>
+        <input type="number" id="rf-prot" placeholder="40">
+      </div>
+      <div class="form-group">
+        <label>Carboidratos (g)</label>
+        <input type="number" id="rf-carb" placeholder="60">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Gorduras (g)</label>
+      <input type="number" id="rf-gord" placeholder="15">
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('modalRefeicao')">Cancelar</button>
+      <button class="btn btn-primary" onclick="addRefeicao()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL FINANCEIRO -->
+<div class="modal-backdrop" id="modalFinanceiro">
+  <div class="modal">
+    <div class="modal-title">💰 Novo Lançamento</div>
+    <div class="form-group">
+      <label>Tipo</label>
+      <select id="fn-tipo" onchange="toggleFinCat()">
+        <option value="ganho">📈 Ganho / Premiação</option>
+        <option value="gasto">📉 Gasto / Despesa</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Categoria</label>
+      <select id="fn-cat">
+        <option>🏆 Premiação</option>
+        <option>💼 Patrocínio</option>
+        <option>🎓 Bolsa Atleta</option>
+        <option>🏋️ Mensalidade / Treino</option>
+        <option>✈️ Viagem / Transporte</option>
+        <option>🏨 Hospedagem</option>
+        <option>🩺 Fisioterapia / Médico</option>
+        <option>👟 Equipamentos / Material</option>
+        <option>🥗 Nutrição / Suplementos</option>
+        <option>📋 Inscrição em Competição</option>
+        <option>📦 Outros</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Descrição</label>
+      <input type="text" id="fn-desc" placeholder="Ex: Premiação Campeonato Regional">
+    </div>
+    <div class="grid2">
+      <div class="form-group">
+        <label>Valor (R$)</label>
+        <input type="number" id="fn-val" placeholder="0,00">
+      </div>
+      <div class="form-group">
+        <label>Data</label>
+        <input type="date" id="fn-data">
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('modalFinanceiro')">Cancelar</button>
+      <button class="btn btn-primary" onclick="addFinanceiro()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CONQUISTA -->
+<div class="modal-backdrop" id="modalConquista">
+  <div class="modal">
+    <div class="modal-title">🏆 Nova Conquista</div>
+    <div class="form-group">
+      <label>Evento / Competição</label>
+      <input type="text" id="cq-evento" placeholder="Ex: Campeonato Brasileiro 2025">
+    </div>
+    <div class="grid2">
+      <div class="form-group">
+        <label>Colocação</label>
+        <select id="cq-pos">
+          <option value="1">🥇 1º Lugar — Ouro</option>
+          <option value="2">🥈 2º Lugar — Prata</option>
+          <option value="3">🥉 3º Lugar — Bronze</option>
+          <option value="outro">🏅 Outra Colocação</option>
+        </select>
+      </div>
+      <div class="form-group" id="cq-outro-wrap" style="display:none">
+        <label>Qual colocação?</label>
+        <input type="text" id="cq-outro" placeholder="Ex: 4º lugar">
+      </div>
+      <div class="form-group">
+        <label>Data</label>
+        <input type="date" id="cq-data">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Local / Cidade</label>
+      <input type="text" id="cq-local" placeholder="Ex: Rio de Janeiro, RJ">
+    </div>
+    <div class="form-group">
+      <label>Observações</label>
+      <textarea id="cq-obs" rows="2" placeholder="Detalhes da conquista, recorde, etc..."></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('modalConquista')">Cancelar</button>
+      <button class="btn btn-primary" onclick="addConquista()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── STATE ───────────────────────────────────────────
+const state = {
+  comps: [],
+  treinos: [],
+  refeicoes: [],
+  financeiros: [],
+  conquistas: [],
+};
+
+// ─── NAV ─────────────────────────────────────────────
+const titles = {
+  home: 'Visão <span>Geral</span>',
+  calendario: 'Calendário de <span>Competições</span>',
+  treino: 'Sessões de <span>Treino</span>',
+  dieta: 'Plano de <span>Dieta</span>',
+  financeiro: 'Controle <span>Financeiro</span>',
+  conquistas: 'Mural de <span>Conquistas</span>',
+};
+
+function showTab(name) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  const btns = document.querySelectorAll('.nav-btn');
+  const order = ['home','calendario','treino','dieta','financeiro','conquistas'];
+  btns[order.indexOf(name)].classList.add('active');
+  document.getElementById('pageTitle').innerHTML = titles[name];
+  if (name === 'calendario') renderCal();
+}
+
+// ─── MODAL ───────────────────────────────────────────
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+  // Set today's date
+  const today = new Date().toISOString().split('T')[0];
+  const inputs = document.querySelectorAll(`#${id} input[type=date]`);
+  inputs.forEach(i => { if (!i.value) i.value = today; });
+}
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-backdrop').forEach(m => {
+  m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); });
+});
+
+// ─── COMPETIÇÕES ─────────────────────────────────────
+document.getElementById('cq-pos').addEventListener('change', e => {
+  document.getElementById('cq-outro-wrap').style.display = e.target.value === 'outro' ? 'block' : 'none';
+});
+
+function addComp() {
+  const nome = document.getElementById('ci-nome').value.trim();
+  if (!nome) return alert('Informe o nome da competição!');
+  state.comps.push({
+    nome,
+    data: document.getElementById('ci-data').value,
+    status: document.getElementById('ci-status').value,
+    local: document.getElementById('ci-local').value,
+    obs: document.getElementById('ci-obs').value,
+    id: Date.now()
+  });
+  document.getElementById('ci-nome').value = '';
+  document.getElementById('ci-local').value = '';
+  document.getElementById('ci-obs').value = '';
+  closeModal('modalComp');
+  renderComp(); renderHome(); renderCal();
+}
+
+function delComp(id) {
+  state.comps = state.comps.filter(c => c.id !== id);
+  renderComp(); renderHome(); renderCal();
+}
+
+function renderComp() {
+  const el = document.getElementById('comp-list');
+  if (!state.comps.length) { el.innerHTML = '<p style="color:var(--muted);font-size:13px">Nenhuma competição cadastrada.</p>'; return; }
+  const sorted = [...state.comps].sort((a,b) => a.data < b.data ? -1 : 1);
+  el.innerHTML = sorted.map(c => {
+    const badge = c.status === 'agendada' ? 'badge-yellow' : c.status === 'concluida' ? 'badge-green' : 'badge-red';
+    const label = c.status === 'agendada' ? 'Agendada' : c.status === 'concluida' ? 'Concluída' : 'Cancelada';
+    return `<div style="padding:12px 0;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px">
+      <div>
+        <div style="font-weight:600">${c.nome}</div>
+        <div style="font-size:12px;color:var(--muted)">${c.data ? fmtDate(c.data) : '—'} ${c.local ? '· ' + c.local : ''}</div>
+        ${c.obs ? `<div style="font-size:12px;color:var(--muted)">${c.obs}</div>` : ''}
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <span class="badge ${badge}">${label}</span>
+        <button class="del-btn" onclick="delComp(${c.id})">✕</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ─── CALENDÁRIO ──────────────────────────────────────
+let calDate = new Date();
+
+function renderCal() {
+  const months = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  document.getElementById('calMonth').textContent = `${months[calDate.getMonth()]} ${calDate.getFullYear()}`;
+  const grid = document.getElementById('calGrid');
+  // Remove old days
+  grid.querySelectorAll('.cal-day,.cal-day.empty').forEach(e => e.remove());
+
+  const first = new Date(calDate.getFullYear(), calDate.getMonth(), 1).getDay();
+  const days = new Date(calDate.getFullYear(), calDate.getMonth()+1, 0).getDate();
+  const today = new Date();
+
+  for (let i = 0; i < first; i++) {
+    const d = document.createElement('div');
+    d.className = 'cal-day empty'; grid.appendChild(d);
+  }
+
+  const compDays = state.comps
+    .filter(c => c.data && c.data.startsWith(`${calDate.getFullYear()}-${String(calDate.getMonth()+1).padStart(2,'0')}`))
+    .map(c => parseInt(c.data.split('-')[2]));
+
+  for (let d = 1; d <= days; d++) {
+    const el = document.createElement('div');
+    el.className = 'cal-day';
+    el.textContent = d;
+    if (d === today.getDate() && calDate.getMonth() === today.getMonth() && calDate.getFullYear() === today.getFullYear())
+      el.classList.add('today');
+    if (compDays.includes(d)) el.classList.add('has-event','has-comp');
+    grid.appendChild(el);
+  }
+}
+
+function calPrev() { calDate.setMonth(calDate.getMonth()-1); renderCal(); }
+function calNext() { calDate.setMonth(calDate.getMonth()+1); renderCal(); }
+
+// ─── TREINO ──────────────────────────────────────────
+function addTreino() {
+  const dur = parseInt(document.getElementById('tr-dur').value) || 0;
+  state.treinos.push({
+    tipo: document.getElementById('tr-tipo').value,
+    data: document.getElementById('tr-data').value,
+    dur,
+    int: document.getElementById('tr-int').value,
+    obs: document.getElementById('tr-obs').value,
+    id: Date.now()
+  });
+  document.getElementById('tr-dur').value = '';
+  document.getElementById('tr-obs').value = '';
+  closeModal('modalTreino');
+  renderTreino(); renderHome();
+}
+
+function delTreino(id) { state.treinos = state.treinos.filter(t => t.id !== id); renderTreino(); renderHome(); }
+
+function renderTreino() {
+  const total = state.treinos.length;
+  const horas = state.treinos.reduce((s,t) => s + (t.dur||0), 0);
+  const now = new Date(); const mon = new Date(now); mon.setDate(now.getDate() - now.getDay());
+  const semana = state.treinos.filter(t => t.data && new Date(t.data) >= mon).length;
+
+  document.getElementById('tr-total').textContent = total;
+  document.getElementById('tr-horas').textContent = Math.round(horas/60) + 'h';
+  document.getElementById('tr-semana').textContent = semana;
+  document.getElementById('hs-treinos').textContent = total;
+
+  const el = document.getElementById('treino-list');
+  if (!state.treinos.length) { el.innerHTML = '<p style="color:var(--muted);font-size:13px">Nenhuma sessão registrada.</p>'; return; }
+  const sorted = [...state.treinos].sort((a,b) => b.data < a.data ? -1 : 1);
+  const intColor = { leve: 'badge-green', moderada: 'badge-yellow', intensa: 'badge-red' };
+  const intLabel = { leve: 'Leve', moderada: 'Moderada', intensa: 'Intensa' };
+  el.innerHTML = sorted.map(t => `
+    <div class="treino-card">
+      <div class="treino-icon" style="background:var(--surface)">${t.tipo.split(' ')[0]}</div>
+      <div class="treino-info">
+        <div class="treino-nome">${t.tipo.substring(2)}</div>
+        <div class="treino-meta">${t.data ? fmtDate(t.data) : '—'} · ${t.dur} min</div>
+        ${t.obs ? `<div class="treino-meta">${t.obs}</div>` : ''}
+      </div>
+      <span class="badge ${intColor[t.int]}">${intLabel[t.int]}</span>
+      <button class="del-btn" onclick="delTreino(${t.id})">✕</button>
+    </div>
+  `).join('');
+}
+
+// ─── DIETA ───────────────────────────────────────────
+function addRefeicao() {
+  state.refeicoes.push({
+    tipo: document.getElementById('rf-tipo').value,
+    desc: document.getElementById('rf-desc').value,
+    cal: parseFloat(document.getElementById('rf-cal').value) || 0,
+    prot: parseFloat(document.getElementById('rf-prot').value) || 0,
+    carb: parseFloat(document.getElementById('rf-carb').value) || 0,
+    gord: parseFloat(document.getElementById('rf-gord').value) || 0,
+    id: Date.now()
+  });
+  ['rf-desc','rf-cal','rf-prot','rf-carb','rf-gord'].forEach(i => document.getElementById(i).value = '');
+  closeModal('modalRefeicao');
+  renderDieta();
+}
+
+function delRefeicao(id) { state.refeicoes = state.refeicoes.filter(r => r.id !== id); renderDieta(); }
+
+function renderDieta() {
+  const total = state.refeicoes.reduce((s,r) => s+r.cal, 0);
+  const prot = state.refeicoes.reduce((s,r) => s+r.prot, 0);
+  const carb = state.refeicoes.reduce((s,r) => s+r.carb, 0);
+  const gord = state.refeicoes.reduce((s,r) => s+r.gord, 0);
+  const meta = parseFloat(document.getElementById('dt-meta').value) || 2800;
+
+  document.getElementById('dt-cal').innerHTML = `${Math.round(total)} <span style="font-size:16px;color:var(--muted)">kcal</span>`;
+  document.getElementById('dt-ref').textContent = state.refeicoes.length;
+  document.getElementById('dt-prot').textContent = Math.round(prot) + 'g';
+  document.getElementById('dt-carb').textContent = Math.round(carb) + 'g';
+  document.getElementById('dt-gord').textContent = Math.round(gord) + 'g';
+
+  const cap = (v,max) => Math.min(100, Math.round(v/max*100));
+  document.getElementById('prot-bar').style.width = cap(prot*4, meta) + '%';
+  document.getElementById('carb-bar').style.width = cap(carb*4, meta) + '%';
+  document.getElementById('gord-bar').style.width = cap(gord*9, meta) + '%';
+
+  const el = document.getElementById('dieta-list');
+  if (!state.refeicoes.length) { el.innerHTML = '<p style="color:var(--muted);font-size:13px">Nenhuma refeição registrada.</p>'; return; }
+  el.innerHTML = state.refeicoes.map(r => `
+    <div class="meal-row">
+      <div>
+        <div class="meal-name">${r.tipo}</div>
+        ${r.desc ? `<div style="font-size:12px;color:var(--muted)">${r.desc}</div>` : ''}
+        <div style="font-size:11px;color:var(--muted);margin-top:4px">
+          P: ${r.prot}g &nbsp; C: ${r.carb}g &nbsp; G: ${r.gord}g
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="meal-kcal">${r.cal} <span style="font-size:12px;color:var(--muted)">kcal</span></div>
+        <button class="del-btn" onclick="delRefeicao(${r.id})">✕</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ─── FINANCEIRO ──────────────────────────────────────
+function addFinanceiro() {
+  const val = parseFloat(document.getElementById('fn-val').value) || 0;
+  state.financeiros.push({
+    tipo: document.getElementById('fn-tipo').value,
+    cat: document.getElementById('fn-cat').value,
+    desc: document.getElementById('fn-desc').value,
+    val,
+    data: document.getElementById('fn-data').value,
+    id: Date.now()
+  });
+  document.getElementById('fn-desc').value = '';
+  document.getElementById('fn-val').value = '';
+  closeModal('modalFinanceiro');
+  renderFinanceiro(); renderHome();
+}
+
+function delFin(id) { state.financeiros = state.financeiros.filter(f => f.id !== id); renderFinanceiro(); renderHome(); }
+
+function renderFinanceiro() {
+  const ganhos = state.financeiros.filter(f => f.tipo === 'ganho').reduce((s,f) => s+f.val, 0);
+  const gastos = state.financeiros.filter(f => f.tipo === 'gasto').reduce((s,f) => s+f.val, 0);
+  const saldo = ganhos - gastos;
+
+  document.getElementById('fin-ganhos').textContent = 'R$ ' + ganhos.toLocaleString('pt-BR',{minimumFractionDigits:2});
+  document.getElementById('fin-gastos').textContent = 'R$ ' + gastos.toLocaleString('pt-BR',{minimumFractionDigits:2});
+  const salEl = document.getElementById('fin-saldo');
+  salEl.textContent = 'R$ ' + Math.abs(saldo).toLocaleString('pt-BR',{minimumFractionDigits:2});
+  salEl.style.color = saldo >= 0 ? 'var(--success)' : 'var(--danger)';
+
+  document.getElementById('hs-saldo').textContent = (saldo >= 0 ? 'R$' : '-R$') + Math.abs(saldo).toLocaleString('pt-BR',{minimumFractionDigits:0});
+  document.getElementById('hs-saldo').style.color = saldo >= 0 ? 'var(--success)' : 'var(--danger)';
+
+  const tbody = document.getElementById('fin-table');
+  if (!state.financeiros.length) { tbody.innerHTML = '<tr><td colspan="5" style="color:var(--muted);font-size:13px">Nenhum lançamento.</td></tr>'; return; }
+  const sorted = [...state.financeiros].sort((a,b) => b.data < a.data ? -1 : 1);
+  tbody.innerHTML = sorted.map(f => `
+    <tr>
+      <td style="color:var(--muted)">${f.data ? fmtDate(f.data) : '—'}</td>
+      <td>${f.desc || '—'}</td>
+      <td>${f.cat}</td>
+      <td class="${f.tipo === 'ganho' ? 'finance-positive' : 'finance-negative'}" style="font-weight:600">
+        ${f.tipo === 'ganho' ? '+' : '-'} R$ ${f.val.toLocaleString('pt-BR',{minimumFractionDigits:2})}
+      </td>
+      <td><button class="del-btn" onclick="delFin(${f.id})">✕</button></td>
+    </tr>
+  `).join('');
+}
+
+// ─── CONQUISTAS ──────────────────────────────────────
+function addConquista() {
+  const evento = document.getElementById('cq-evento').value.trim();
+  if (!evento) return alert('Informe o nome do evento!');
+  const pos = document.getElementById('cq-pos').value;
+  const outro = document.getElementById('cq-outro').value;
+  state.conquistas.push({
+    evento,
+    pos,
+    outro,
+    data: document.getElementById('cq-data').value,
+    local: document.getElementById('cq-local').value,
+    obs: document.getElementById('cq-obs').value,
+    id: Date.now()
+  });
+  document.getElementById('cq-evento').value = '';
+  document.getElementById('cq-local').value = '';
+  document.getElementById('cq-obs').value = '';
+  document.getElementById('cq-outro').value = '';
+  closeModal('modalConquista');
+  renderConquistas(); renderHome();
+}
+
+function delConquista(id) { state.conquistas = state.conquistas.filter(c => c.id !== id); renderConquistas(); renderHome(); }
+
+function renderConquistas() {
+  const ouros = state.conquistas.filter(c => c.pos === '1').length;
+  const pratas = state.conquistas.filter(c => c.pos === '2').length;
+  const bronzes = state.conquistas.filter(c => c.pos === '3').length;
+  const total = state.conquistas.length;
+
+  document.getElementById('cq-ouro').textContent = ouros;
+  document.getElementById('cq-prata').textContent = pratas;
+  document.getElementById('cq-bronze').textContent = bronzes;
+  document.getElementById('cq-total').textContent = total;
+  document.getElementById('hs-medalhas').textContent = total;
+
+  const wall = document.getElementById('trophy-wall');
+  const addBtn = `<div class="add-trophy" onclick="openModal('modalConquista')"><div class="add-trophy-icon">🏅</div><span>Registrar conquista</span></div>`;
+
+  const medals = { '1': '🥇', '2': '🥈', '3': '🥉', 'outro': '🏅' };
+  const cls = { '1': 'gold', '2': 'silver', '3': 'bronze', 'outro': '' };
+  const textCls = { '1': 'gold-text', '2': 'silver-text', '3': 'bronze-text', 'outro': '' };
+  const posLabel = { '1': '1º Lugar', '2': '2º Lugar', '3': '3º Lugar' };
+
+  if (!state.conquistas.length) {
+    wall.innerHTML = addBtn; return;
+  }
+
+  const sorted = [...state.conquistas].sort((a,b) => {
+    const order = {'1':0,'2':1,'3':2,'outro':3};
+    return order[a.pos] - order[b.pos];
+  });
+
+  wall.innerHTML = sorted.map(c => `
+    <div class="trophy-card ${cls[c.pos]}">
+      <span class="medal-emoji">${medals[c.pos]}</span>
+      <div class="trophy-event">${c.evento}</div>
+      <div class="trophy-pos ${textCls[c.pos]}">${c.pos === 'outro' ? c.outro || '—' : posLabel[c.pos]}</div>
+      <div class="trophy-date">${c.data ? fmtDate(c.data) : ''}</div>
+      <div class="trophy-local">${c.local || ''}</div>
+      ${c.obs ? `<div style="font-size:11px;color:var(--muted);margin-top:6px">${c.obs}</div>` : ''}
+      <button class="del-btn" onclick="delConquista(${c.id})" style="position:absolute;top:8px;right:8px">✕</button>
+    </div>
+  `).join('') + addBtn;
+}
+
+// ─── HOME ────────────────────────────────────────────
+function renderHome() {
+  document.getElementById('hs-comps').textContent = state.comps.length;
+
+  // Proximas competições
+  const hoje = new Date().toISOString().split('T')[0];
+  const proxComps = state.comps
+    .filter(c => c.data >= hoje && c.status === 'agendada')
+    .sort((a,b) => a.data < b.data ? -1 : 1).slice(0,3);
+  const pcEl = document.getElementById('home-proximas-comp');
+  pcEl.innerHTML = proxComps.length ? proxComps.map(c => `
+    <div class="timeline-item" style="padding:8px 0;border-bottom:1px solid var(--border)">
+      <div style="font-weight:600;font-size:14px">${c.nome}</div>
+      <div style="font-size:12px;color:var(--muted)">${c.data ? fmtDate(c.data) : '—'} ${c.local ? '· ' + c.local : ''}</div>
+    </div>
+  `).join('') : '<p style="color:var(--muted);font-size:13px">Nenhuma competição agendada.</p>';
+
+  // Ultimas conquistas
+  const ucEl = document.getElementById('home-ultimas-conquistas');
+  const medals = {'1':'🥇','2':'🥈','3':'🥉','outro':'🏅'};
+  const posLabel = {'1':'1º','2':'2º','3':'3º'};
+  ucEl.innerHTML = state.conquistas.length ? [...state.conquistas].slice(-3).reverse().map(c => `
+    <div style="padding:8px 0;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px">
+      <span style="font-size:20px">${medals[c.pos]}</span>
+      <div>
+        <div style="font-weight:600;font-size:14px">${c.evento}</div>
+        <div style="font-size:12px;color:var(--muted)">${c.pos === 'outro' ? c.outro : posLabel[c.pos]+' Lugar'} ${c.data ? '· ' + fmtDate(c.data) : ''}</div>
+      </div>
+    </div>
+  `).join('') : '<p style="color:var(--muted);font-size:13px">Nenhuma conquista registrada.</p>';
+
+  // Proximos treinos
+  const proxTr = state.treinos.filter(t => t.data >= hoje).sort((a,b) => a.data < b.data ? -1 : 1).slice(0,3);
+  const ptEl = document.getElementById('home-treinos');
+  ptEl.innerHTML = proxTr.length ? proxTr.map(t => `
+    <div style="padding:8px 0;border-bottom:1px solid var(--border)">
+      <div style="font-weight:600;font-size:14px">${t.tipo}</div>
+      <div style="font-size:12px;color:var(--muted)">${t.data ? fmtDate(t.data) : '—'} · ${t.dur} min</div>
+    </div>
+  `).join('') : '<p style="color:var(--muted);font-size:13px">Nenhum treino agendado.</p>';
+
+  // Financeiro resumo
+  const ganhos = state.financeiros.filter(f => f.tipo === 'ganho').reduce((s,f) => s+f.val, 0);
+  const gastos = state.financeiros.filter(f => f.tipo === 'gasto').reduce((s,f) => s+f.val, 0);
+  const hfEl = document.getElementById('home-financeiro');
+  hfEl.innerHTML = state.financeiros.length ? `
+    <div class="finance-row">
+      <div class="finance-cat"><span>📈</span> Ganhos</div>
+      <div class="finance-amount finance-positive">R$ ${ganhos.toLocaleString('pt-BR',{minimumFractionDigits:2})}</div>
+    </div>
+    <div class="finance-row">
+      <div class="finance-cat"><span>📉</span> Gastos</div>
+      <div class="finance-amount finance-negative">R$ ${gastos.toLocaleString('pt-BR',{minimumFractionDigits:2})}</div>
+    </div>
+  ` : '<p style="color:var(--muted);font-size:13px">Nenhum lançamento.</p>';
+}
+
+// ─── UTILS ───────────────────────────────────────────
+function fmtDate(str) {
+  if (!str) return '';
+  const [y,m,d] = str.split('-');
+  const months = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+  return `${d} ${months[parseInt(m)-1]} ${y}`;
+}
+
+// ─── INIT ────────────────────────────────────────────
+renderCal();
+renderHome();
+
+// Populate some sample data for first impression
+const today = new Date().toISOString().split('T')[0];
+</script>
+</body>
+</html>
